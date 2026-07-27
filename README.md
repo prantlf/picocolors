@@ -22,6 +22,7 @@ This is a fork of the original project with the following changes:
 * Include native ESM output, which allows named imports [#60](https://github.com/alexeyraspopov/picocolors/pull/60).
 * Add benchmarks for `chalk` 5 and `yoctocolors` [#61](https://github.com/alexeyraspopov/picocolors/pull/61).
 * Add benchmarks for `chalk` 6 and `styleText`.
+* Include support for `overline`.
 
 ## Motivation
 
@@ -355,7 +356,7 @@ console.log(
 )
 ```
 
-Besides colors, the object includes following formatting functions: `dim`, `bold`, `hidden`, `italic`, `underline`, `strikethrough`, `reset`, `inverse` and bright variants `blackBright`, `redBright`, `greenBright`, `yellowBright`, `blueBright`, `magentaBright`, `cyanBright`, `whiteBright`.
+Besides colors, the object includes following formatting functions: `dim`, `bold`, `hidden`, `italic`, `underline`, `overline`, `strikethrough`, `reset`, `inverse` and bright variants `blackBright`, `redBright`, `greenBright`, `yellowBright`, `blueBright`, `magentaBright`, `cyanBright`, `whiteBright`.
 
 ```javascript
 for (let task of tasks) {

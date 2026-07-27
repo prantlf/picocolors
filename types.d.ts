@@ -8,6 +8,7 @@ export interface Colors {
 	dim: Formatter
 	italic: Formatter
 	underline: Formatter
+	overline: Formatter
 	inverse: Formatter
 	hidden: Formatter
 	strikethrough: Formatter

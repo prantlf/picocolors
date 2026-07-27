@@ -14,6 +14,7 @@ export let bold: Formatter
 export let dim: Formatter
 export let italic: Formatter
 export let underline: Formatter
+export let overline: Formatter
 export let inverse: Formatter
 export let hidden: Formatter
 export let strikethrough: Formatter
