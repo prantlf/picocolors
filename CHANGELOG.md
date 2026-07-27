@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.0](https://github.com/prantlf/picocolors/compare/v1.2.0...v1.3.0) (2026-07-27)
+
+### Features
+
+* Upgrade dependencies ([1c44af4](https://github.com/prantlf/picocolors/commit/1c44af4252da24336c03afe888ce62e64d638dbe))
+
 ## [1.2.0](https://github.com/prantlf/picocolors/releases/tag/v1.2.0) (2025-06-15)
 
 - Support named exports in the ESM mode ([`fadeb10`](https://github.com/alexeyraspopov/picocolors/commit/fadeb104c862a5b94fc27864a714a9e769bc8736))

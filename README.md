@@ -53,7 +53,7 @@ $ node versions.js
   nanocolors           0.2.13
   yoctocolors          2.2.0
   picocolors-upstream  1.1.1
-  picocolors-fork      1.2.0
+  picocolors-fork      1.3.0
 ```
 
 The space in node_modules including sub-dependencies (bundling the default export):
