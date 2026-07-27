@@ -13,6 +13,7 @@ import picocolorsFork from "../picocolors.js"
 import picocolorsUpstream from "picocolors-upstream"
 import * as nanocolors from "nanocolors"
 import * as yoctocolors from "yoctocolors"
+import { styleText } from "node:util"
 
 summary(() => {
 	let index = 1e8
@@ -64,7 +65,23 @@ summary(() => {
 				" Add plugin " +
 					yoctocolors.yellow("name") +
 					" to use time limit with " +
-					yoctocolors.yellow(++index)
+					yoctocolors.yellow((++index).toString())
+			)
+	)
+
+	bench(
+		"styleText",
+		() =>
+			styleText("red", ".") +
+			styleText("yellow", ".") +
+			styleText("green", ".") +
+			styleText("bgRed", styleText("black", " ERROR ")) +
+			styleText(
+				"red",
+				" Add plugin " +
+					styleText("yellow", "name") +
+					" to use time limit with " +
+					styleText("yellow", (++index).toString())
 			)
 	)
 

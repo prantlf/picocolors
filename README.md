@@ -20,7 +20,8 @@ console.log(
 This is a fork of the original project with the following changes:
 
 * Include native ESM output, which allows named imports [#60](https://github.com/alexeyraspopov/picocolors/pull/60).
-* Add benchmarks for `chalk` 5, 6 and `yoctocolors` [#61](https://github.com/alexeyraspopov/picocolors/pull/61).
+* Add benchmarks for `chalk` 5 and `yoctocolors` [#61](https://github.com/alexeyraspopov/picocolors/pull/61).
+* Add benchmarks for `chalk` 6 and `styleText`.
 
 ## Motivation
 
@@ -120,18 +121,19 @@ Benchmark for simple use case (CJS):
 
 ```diff
 $ node simple.js
-  chalk6                  68,573,353 ops/sec
-  chalk5                  69,137,828 ops/sec
-  chalk4                  68,711,660 ops/sec
-  cli-color                5,064,464 ops/sec
-  ansi-colors             15,463,310 ops/sec
-  kleur                   77,459,981 ops/sec
-  kleur/colors           119,534,192 ops/sec
-  colorette              118,063,619 ops/sec
-  nanocolors             117,970,528 ops/sec
-  yoctocolors            118,834,601 ops/sec
-  picocolors-upstream    118,489,063 ops/sec
-+ picocolors-fork        117,626,245 ops/sec
+  chalk6                  64,078,194 ops/sec
+  chalk5                  64,745,903 ops/sec
+  chalk4                  64,304,541 ops/sec
+  cli-color                5,053,268 ops/sec
+  ansi-colors             15,287,637 ops/sec
+  kleur                   75,415,733 ops/sec
+  kleur/colors           115,295,918 ops/sec
+  colorette              113,700,407 ops/sec
+  nanocolors             115,771,312 ops/sec
+  yoctocolors            112,113,428 ops/sec
+  styleText                1,013,681 ops/sec
+  picocolors-upstream    114,758,036 ops/sec
++ picocolors-fork        114,577,731 ops/sec
 ```
 
 Benchmark for simple use case (ESM):
@@ -140,76 +142,80 @@ Benchmark for simple use case (ESM):
 $ node simple.mjs --expose-gc
 benchmark                   avg (min … max) p75 / p99    (min … top 1%)
 ------------------------------------------- -------------------------------
-chalk v4                       7.37 ns/iter   7.58 ns ██▃▄
-                       (6.56 ns … 36.15 ns)  12.37 ns █████
-                    ( 10.10  b … 287.17  b)  32.22  b █████▄▃▂▂▂▂▁▁▁▁▁▁▁▁▁▁
+chalk v4                       7.79 ns/iter   7.93 ns   █▄
+                       (6.77 ns … 35.16 ns)  12.97 ns  ███▇
+                    (  6.16  b … 278.17  b)  32.22  b █████▆▂▂▂▂▂▂▂▁▁▁▁▁▁▁▁
 
-chalk v5                       4.54 ns/iter   4.56 ns  ▂█
-                       (4.01 ns … 27.14 ns)   8.14 ns  ██▆
-                    ( 15.79  b … 205.12  b)  16.22  b ▃███▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+chalk v5                       4.85 ns/iter   4.88 ns   ▂█
+                       (4.38 ns … 44.27 ns)   7.69 ns ▂███
+                    ( 16.10  b … 213.12  b)  16.23  b ████▄▂▂▂▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-chalk v6                       7.51 ns/iter   7.70 ns     █▇
-                       (6.39 ns … 28.04 ns)  11.09 ns     ██▇
-                    (  5.10  b … 193.12  b)  32.22  b █▇█▆███▃▂▂▂▂▂▂▂▁▁▁▁▁▁
+chalk v6                       7.74 ns/iter   7.89 ns     █
+                       (6.61 ns … 27.38 ns)  11.35 ns     █▅
+                    ( 25.10  b … 193.12  b)  32.22  b ▃▇▄▆███▂▂▂▂▂▁▁▁▁▁▁▁▁▁
 
-cli-color                    192.51 ns/iter 195.06 ns    ▅█▇▆
-                    (183.24 ns … 252.04 ns) 211.75 ns   ▇█████▇▂
-                    (248.76  b … 954.92  b) 608.55  b ▃██████████▆▄▇▃▃▂▂▂▂▁
+cli-color                    192.35 ns/iter 194.65 ns     ▆██▄
+                    (184.65 ns … 248.62 ns) 207.17 ns  ▂▅█████▆▆▃
+                    (343.75  b … 966.02  b) 561.25  b ▂███████████▇▆▅▂▂▂▃▁▁
 
-ansi-colors                   63.46 ns/iter  64.42 ns   █
-                     (57.01 ns … 249.59 ns)  89.97 ns  ▇██▂
-                    ( 17.78  b … 443.13  b) 256.10  b ▅████▇▅▄▃▃▂▂▂▂▁▁▁▁▁▁▁
+ansi-colors                   61.94 ns/iter  62.75 ns  ▅▅█▄
+                     (56.96 ns … 267.66 ns)  77.03 ns  █████▃
+                    (  4.78  b … 469.13  b) 256.13  b ▄███████▅▃▃▃▃▃▂▂▂▂▁▁▁
 
-kleur                          7.58 ns/iter   7.68 ns  █▆
-                       (7.00 ns … 24.14 ns)  10.58 ns  ██▄▅
-                    (  7.34  b … 185.12  b)  32.25  b ▃████▆▂▂▂▁▂▂▁▁▁▁▁▁▁▁▁
+kleur                          7.58 ns/iter   7.60 ns  █
+                       (7.02 ns … 22.43 ns)  11.13 ns  █▇▄
+                    ( 13.97  b … 181.62  b)  32.24  b ▆███▅▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-kleur/colors                   4.69 ns/iter   4.68 ns ▄█
-                       (4.38 ns … 15.23 ns)   8.53 ns ██
-                    (  0.10  b … 104.10  b)   0.20  b ██▆▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+kleur/colors                   4.60 ns/iter   4.62 ns █
+                       (4.38 ns … 14.17 ns)   7.42 ns █
+                    (  0.10  b … 104.10  b)   0.20  b ███▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-colorette                      1.22 ns/iter   1.22 ns  ▅  █
-                       (1.13 ns … 14.61 ns)   1.54 ns  █ ▅█  ▂
-                    (  0.10  b … 169.03  b)   0.12  b ▅█▂██▃▂█▃▂▁▁▁▁▁▁▁▁▁▁▁
+colorette                      1.20 ns/iter   1.20 ns █▅ ▂
+                       (1.13 ns … 15.93 ns)   1.60 ns ██ █
+                    (  0.10  b … 146.54  b)   0.12  b ██▂█▅▂▂▄▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-nanocolors                     1.20 ns/iter   1.21 ns █
-                       (1.13 ns … 18.80 ns)   2.23 ns █
-                    (  0.10  b … 160.49  b)   0.12  b █▆█▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+nanocolors                     1.19 ns/iter   1.16 ns █
+                       (1.13 ns … 16.47 ns)   2.26 ns █
+                    (  0.10  b … 143.51  b)   0.12  b █▅▄▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-yoctocolors                    1.22 ns/iter   1.21 ns ▆█
-                       (1.13 ns … 13.34 ns)   2.66 ns ██
-                    (  0.10  b … 152.40  b)   0.12  b ██▄▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+yoctocolors                    1.23 ns/iter   1.21 ns █▄
+                       (1.13 ns … 44.24 ns)   2.85 ns ██
+                    (  0.10  b … 160.45  b)   0.12  b ██▄▁▁▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 
-picocolors-upstream            1.27 ns/iter   1.27 ns █▂
-                       (1.18 ns … 15.08 ns)   2.40 ns ███
-                    (  0.10  b … 149.17  b)   0.12  b ███▄▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+styleText                      1.09 µs/iter   1.12 µs       █ ▄
+                        (1.03 µs … 1.19 µs)   1.17 µs    ▃▃▂█▆█▅▇ ▇▃ ▂
+                    (174.62  b … 467.41  b) 186.54  b ▆▆██████████████▅▅▁▄▇
 
-picocolors-fork                1.29 ns/iter   1.29 ns  ▄ █
-                       (1.18 ns … 18.88 ns)   1.74 ns  █ █
-                    (  0.10  b … 140.91  b)   0.12  b ▇█▃███▄▂▄▁▁▁▁▁▁▁▁▁▁▁▁
+picocolors-upstream            1.31 ns/iter   1.29 ns  █
+                       (1.18 ns … 13.02 ns)   3.13 ns ▅█
+                    (  0.10  b … 136.31  b)   0.12  b ██▅▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
+
+picocolors-fork                1.27 ns/iter   1.26 ns █▆
+                       (1.18 ns … 16.76 ns)   2.51 ns ██
+                    (  0.10  b … 136.28  b)   0.13  b ██▇▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁▁
 
                              ┌                                            ┐
-                              ┬╷
-                    chalk v4  │┤
-                              ┴╵
-                              ┬
-                    chalk v5  │
-                              ┴
-                              ┬╷
-                    chalk v6  │┤
-                              ┴╵
-                                                                    ╷┌┬   ╷
-                   cli-color                                        ├┤│───┤
-                                                                    ╵└┴   ╵
-                                         ╷┬┐    ╷
-                 ansi-colors             ├│├────┤
-                                         ╵┴┘    ╵
-                              ┬╷
-                       kleur  │┤
-                              ┴╵
-                              ┬╷
-                kleur/colors  │┤
-                              ┴╵
+                             ┬
+                    chalk v4 │
+                             ┴
+                             ┬
+                    chalk v5 │
+                             ┴
+                             ┬
+                    chalk v6 │
+                             ┴
+                                    ┬╷
+                   cli-color        │┤
+                                    ┴╵
+                               ┬╷
+                 ansi-colors   │┤
+                               ┴╵
+                             ┬
+                       kleur │
+                             ┴
+                             ┬
+                kleur/colors │
+                             ┴
                              ┬
                    colorette │
                              ┴
@@ -219,6 +225,9 @@ picocolors-fork                1.29 ns/iter   1.29 ns  ▄ █
                              ┬
                  yoctocolors │
                              ┴
+                                                                    ╷ ┌┬┐ ╷
+                   styleText                                        ├─┤│├─┤
+                                                                    ╵ └┴┘ ╵
                              ┬
          picocolors-upstream │
                              ┴
@@ -226,25 +235,26 @@ picocolors-fork                1.29 ns/iter   1.29 ns  ▄ █
              picocolors-fork │
                              ┴
                              └                                            ┘
-                             1.13 ns          106.44 ns           211.75 ns
+                             1.13 ns           586.48 ns            1.17 µs
 ```
 
 Benchmark for complex use cases (CJS):
 
 ```diff
 $ node complex.js
-  chalk6                   4,059,023 ops/sec
-  chalk5                   4,015,303 ops/sec
-  chalk4                   4,139,517 ops/sec
-  cli-color                  538,030 ops/sec
-  ansi-colors              1,477,523 ops/sec
-  kleur                    4,453,122 ops/sec
-  kleur/colors             5,452,291 ops/sec
-  colorette                6,335,219 ops/sec
-  nanocolors               6,132,891 ops/sec
-  yoctocolors              6,046,839 ops/sec
-  picocolors-upstream     10,091,986 ops/sec
-+ picocolors-fork         10,148,520 ops/sec
+  chalk6                   3,978,645 ops/sec
+  chalk5                   3,896,253 ops/sec
+  chalk4                   4,033,711 ops/sec
+  cli-color                  547,413 ops/sec
+  ansi-colors              1,497,581 ops/sec
+  kleur                    4,450,128 ops/sec
+  kleur/colors             5,429,638 ops/sec
+  colorette                6,240,239 ops/sec
+  nanocolors               6,152,210 ops/sec
+  yoctocolors              6,229,059 ops/sec
+  styleText                  128,642 ops/sec
+  picocolors-upstream      9,740,011 ops/sec
++ picocolors-fork          9,697,985 ops/sec
 ```
 
 Benchmark for complex use cases (ESM):
@@ -253,67 +263,72 @@ Benchmark for complex use cases (ESM):
 $ node complex.mjs --expose-gc
 benchmark                   avg (min … max) p75 / p99    (min … top 1%)
 ------------------------------------------- -------------------------------
-chalk v4                     260.24 ns/iter 262.38 ns    █
-                    (222.28 ns … 507.55 ns) 382.07 ns  ▄███
-                    (  1.09 kb …   1.38 kb)   1.17 kb ▄████▄▃▂▄▃▃▄▄▂▁▂▂▁▂▁▁
+chalk v4                     262.08 ns/iter 255.71 ns   ▇█
+                    (228.12 ns … 452.96 ns) 372.69 ns   ██
+                    (  1.16 kb …   1.36 kb)   1.17 kb ▂████▂▁▁▂▂▂▂▄▂▄▂▂▂▁▁▁
 
-chalk v5                     270.90 ns/iter 267.47 ns   █
-                    (251.05 ns … 403.87 ns) 381.55 ns  ██▂
-                    (  1.05 kb …   1.73 kb)   1.17 kb ▂███▂▁▁▁▁▁▁▁▁▁▁▁▂▂▂▁▁
+chalk v5                     264.75 ns/iter 263.04 ns   ▇█
+                    (239.14 ns … 388.98 ns) 375.09 ns   ██▃
+                    (  1.07 kb …   1.74 kb)   1.17 kb ▂████▃▂▁▁▁▁▁▁▁▁▁▂▂▂▂▁
 
-chalk v6                     259.28 ns/iter 259.87 ns    █▂
-                    (230.41 ns … 397.77 ns) 376.67 ns   ███
-                    (870.70  b …   1.72 kb)   1.16 kb ▃████▆▂▁▁▁▁▁▁▂▁▂▁▂▁▁▂
+chalk v6                     260.12 ns/iter 257.61 ns    █
+                    (231.21 ns … 464.40 ns) 364.47 ns   ▃█▇
+                    (  1.01 kb …   1.68 kb)   1.17 kb ▁▄███▃▁▁▁▁▁▁▁▁▁▁▂▂▂▂▁
 
-yoctocolors                  166.99 ns/iter 165.63 ns  ▂█
-                    (153.61 ns … 262.07 ns) 248.17 ns  ██▃
-                    (667.22  b …   1.19 kb)   1.01 kb ▄███▃▁▁▁▁▁▁▁▁▁▁▂▂▁▁▁▁
+yoctocolors                  165.38 ns/iter 164.40 ns    █
+                    (148.42 ns … 304.20 ns) 229.49 ns   ▇██
+                    (728.56  b …   1.16 kb)   1.01 kb ▁▅███▅▁▁▁▁▁▁▁▁▁▁▁▂▂▂▁
 
-cli-color                      1.95 µs/iter   2.03 µs  ▇ █
-                        (1.88 µs … 2.09 µs)   2.08 µs  █▅█▇         ▂▂
-                    (666.21  b …   5.11 kb)   5.00 kb ▄████▂▅▂▁▁▂▂▁▂██▇▅▄▄▂
+styleText                      9.49 µs/iter   9.50 µs          █
+                        (9.41 µs … 9.63 µs)   9.57 µs    █ █   █ █
+                    (  1.79 kb …   1.92 kb)   1.91 kb █▁▁█▁█▁▁▁████▁▁▁█▁▁▁█
 
-ansi-colors                  707.96 ns/iter 707.85 ns    ██▃
-                    (644.01 ns … 877.13 ns) 862.93 ns   ████▅
-                    (  2.40 kb …   2.68 kb)   2.54 kb ▄▃█████▅▂▂▁▁▂▃▃▆▂▃▃▄▂
+cli-color                      1.97 µs/iter   2.03 µs    █▆▄
+                        (1.89 µs … 2.11 µs)   2.10 µs  ▃ ███▆ ▃       ▆
+                    (  5.07 kb …   5.11 kb)   5.08 kb ▅████████▅▁▃▃▃█▇█▇▃▃▇
 
-kleur                        236.75 ns/iter 230.01 ns  █
-                    (217.05 ns … 399.87 ns) 372.77 ns  █
-                    (880.78  b …   1.40 kb)   1.18 kb ▄██▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▂
+ansi-colors                  741.28 ns/iter 742.26 ns   ██▇▃
+                      (685.80 ns … 1.04 µs) 901.48 ns  ▅████▃
+                    (  2.39 kb …   2.69 kb)   2.54 kb ▃██████▂▁▁▁▁▂▂▃▃▄▃▃▃▂
 
-kleur/colors                 188.97 ns/iter 189.25 ns    █
-                    (170.24 ns … 315.00 ns) 270.79 ns  ▂██▄
-                    (808.86  b …   1.24 kb)   1.04 kb ▃████▅▂▁▁▁▁▁▁▁▂▂▂▂▂▁▁
+kleur                        240.14 ns/iter 236.96 ns   █▃
+                    (217.03 ns … 362.44 ns) 350.23 ns   ██
+                    (897.18  b …   1.43 kb)   1.18 kb ▂███▅▂▁▁▁▁▁▁▁▁▁▁▂▂▂▂▁
 
-colorette                    155.99 ns/iter 156.29 ns    █▄
-                    (139.11 ns … 237.07 ns) 223.49 ns   ███
-                    (734.64  b …   1.21 kb)   1.04 kb ▂█████▂▁▁▁▁▁▁▁▁▂▂▂▂▂▂
+kleur/colors                 199.21 ns/iter 197.11 ns   ▄█
+                    (178.80 ns … 315.07 ns) 296.04 ns   ██
+                    (808.86  b …   1.24 kb)   1.04 kb ▂███▅▁▁▁▁▁▁▁▁▁▁▁▁▁▂▂▁
 
-nanocolors                   158.47 ns/iter 159.50 ns   ▂█▇
-                    (143.69 ns … 228.91 ns) 215.79 ns  ▄███▅
-                    (670.63  b …   1.18 kb)   1.01 kb ▃█████▄▁▁▁▁▁▁▁▁▁▂▂▂▂▂
+colorette                    167.65 ns/iter 165.55 ns   █▃
+                    (148.17 ns … 287.55 ns) 268.02 ns  ▂██
+                    (825.18  b …   1.19 kb)   1.04 kb ▂███▄▁▁▁▁▁▁▁▁▁▁▁▂▂▂▁▁
 
-picocolors-upstream           99.67 ns/iter 100.01 ns   ▄█
-                     (86.72 ns … 229.00 ns) 162.16 ns  ▂██▄
-                    (688.38  b …   1.14 kb) 697.07  b ▂████▄▂▁▁▁▁▁▁▁▁▂▁▁▂▁▁
+nanocolors                   168.80 ns/iter 168.84 ns    █▂
+                    (150.64 ns … 246.28 ns) 236.43 ns   ▇██
+                    (789.10  b …   1.15 kb)   1.01 kb ▂▅████▄▂▁▁▁▁▁▁▁▁▁▂▂▂▁
 
-picocolors-fork               98.33 ns/iter  98.48 ns   ▃█
-                     (86.42 ns … 210.45 ns) 157.00 ns   ██▂
-                    (634.79  b …   1.12 kb) 697.06  b ▂▇███▃▁▁▁▁▁▁▁▁▁▁▁▁▂▁▁
+picocolors-upstream          103.84 ns/iter 103.28 ns   █
+                     (90.95 ns … 200.90 ns) 183.59 ns  ▄█▆
+                    (684.17  b …   1.13 kb) 697.15  b ▂███▂▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁
+
+picocolors-fork              103.38 ns/iter 102.69 ns   █
+                     (90.05 ns … 197.15 ns) 179.88 ns   ██
+                    (592.26  b …   1.12 kb) 697.06  b ▂███▃▁▁▁▁▁▁▁▁▁▁▁▁▁▁▂▁
 
 summary
   picocolors-fork
-   1.01x faster than picocolors-upstream
-   1.59x faster than colorette
-   1.61x faster than nanocolors
-   1.7x faster than yoctocolors
-   1.92x faster than kleur/colors
-   2.41x faster than kleur
-   2.64x faster than chalk v6
-   2.65x faster than chalk v4
-   2.76x faster than chalk v5
-   7.2x faster than ansi-colors
-   19.87x faster than cli-color
+   1x faster than picocolors-upstream
+   1.6x faster than yoctocolors
+   1.62x faster than colorette
+   1.63x faster than nanocolors
+   1.93x faster than kleur/colors
+   2.32x faster than kleur
+   2.52x faster than chalk v6
+   2.54x faster than chalk v4
+   2.56x faster than chalk v5
+   7.17x faster than ansi-colors
+   19.08x faster than cli-color
+   91.8x faster than styleText
 ```
 
 ## Usage

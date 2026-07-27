@@ -18,6 +18,7 @@ let picocolorsFork = require("../picocolors.js")
 let picocolorsUpstream = require("picocolors-upstream")
 let nanocolors = require("nanocolors")
 let yoctocolors = require("./yoctocolors")
+let { styleText } = require("node:util")
 
 function formatNumber(number) {
 	return String(number)
@@ -36,6 +37,7 @@ console.log(picocolorsFork.green("picocolors-fork"))
 console.log(picocolorsUpstream.green("picocolors-upstream"))
 console.log(nanocolors.green("nanocolors"))
 console.log(yoctocolors.green("yoctocolors"))
+console.log(styleText("green", "styleText"))
 
 let suite = new benchmark.Suite()
 let out
@@ -70,6 +72,9 @@ suite
 	})
 	.add("yoctocolors", () => {
 		out = yoctocolors.red("Add plugin to use time limit")
+	})
+	.add("styleText", () => {
+		out = styleText("red", "Add plugin to use time limit")
 	})
 	.add("picocolors-upstream", () => {
 		out = picocolorsUpstream.red("Add plugin to use time limit")
