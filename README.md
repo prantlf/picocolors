@@ -56,7 +56,7 @@ $ node versions.js
   nanocolors           0.2.13
   yoctocolors          2.2.0
   picocolors-upstream  1.1.1
-  picocolors-fork      1.3.0
+  picocolors-fork      1.4.0
 ```
 
 The space in node_modules including sub-dependencies (bundling the default export):
@@ -66,7 +66,7 @@ $ node size.mjs
 ┌─────────────────────┬───────────┐
 │ (index)             │ size (KB) │
 ├─────────────────────┼───────────┤
-│ picocolors-fork     │ 4.93      │
+│ picocolors-fork     │ 5.18      │
 │ picocolors-upstream │ 5.07      │
 │ colorette           │ 6.08      │
 │ chalk v4            │ 50.02     │
@@ -86,18 +86,18 @@ Library loading time (CJS):
 ```diff
 $ node loading.js
 Results for CJS:
-  chalk6                1.828 ms
-  chalk5                0.680 ms
-  chalk4                1.611 ms
-  cli-color            10.098 ms
-  ansi-colors           0.540 ms
-  kleur                 0.710 ms
-  kleur/colors          0.380 ms
-  colorette             0.326 ms
-  nanocolors            0.235 ms
-  yoctocolors           0.422 ms
-  picocolors-upstream   0.201 ms
-+ picocolors-fork       0.116 ms
+  chalk6                1.805 ms
+  chalk5                0.673 ms
+  chalk4                1.625 ms
+  cli-color            10.201 ms
+  ansi-colors           0.599 ms
+  kleur                 0.616 ms
+  kleur/colors          0.395 ms
+  colorette             0.338 ms
+  nanocolors            0.238 ms
+  yoctocolors           0.424 ms
+  picocolors-upstream   0.206 ms
++ picocolors-fork       0.138 ms
 ```
 
 Library loading time (ESM):
@@ -105,18 +105,18 @@ Library loading time (ESM):
 ```diff
 $ node loading.js --esm
 Results for ESM:
-  chalk6                2.013 ms
-  chalk5                1.064 ms
+  chalk6                2.003 ms
+  chalk5                1.044 ms
   chalk4                1.643 ms
-  cli-color            10.370 ms
-  ansi-colors           0.712 ms
-  kleur                 0.524 ms
+  cli-color            10.657 ms
+  ansi-colors           0.738 ms
+  kleur                 0.528 ms
   kleur/colors          0.413 ms
-  colorette             0.393 ms
-  nanocolors            0.268 ms
-  yoctocolors           0.616 ms
-  picocolors-upstream   0.305 ms
-+ picocolors-fork       0.191 ms
+  colorette             0.400 ms
+  nanocolors            0.272 ms
+  yoctocolors           0.619 ms
+  picocolors-upstream   0.314 ms
++ picocolors-fork       0.212 ms
 ```
 
 Benchmark for simple use case (CJS):
