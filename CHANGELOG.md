@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.3.1](https://github.com/prantlf/picocolors/compare/v1.3.0...v1.3.1) (2026-07-27)
+
+### Bug Fixes
+
+* Try publishing 1.3.1 ([04fe602](https://github.com/prantlf/picocolors/commit/04fe6023d9cdc2f4154c9028a9346b9eb92b77a1))
+
 ## [1.3.0](https://github.com/prantlf/picocolors/compare/v1.2.0...v1.3.0) (2026-07-27)
 
 ### Features
