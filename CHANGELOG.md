@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/prantlf/picocolors/compare/v1.3.1...v1.4.0) (2026-07-27)
+
+### Features
+
+* Add support for overline ([201b631](https://github.com/prantlf/picocolors/commit/201b6312a541147621adf455d7087fa3d62a11a5))
+* Add support for underlineDouble, underlineCurly, underlineDotted and underlineDashed ([a973cb3](https://github.com/prantlf/picocolors/commit/a973cb339ccf4e2ad48770009402cbfecb5a9c42))
+
 ## [1.3.1](https://github.com/prantlf/picocolors/compare/v1.3.0...v1.3.1) (2026-07-27)
 
 ### Bug Fixes
