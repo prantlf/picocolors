@@ -14,6 +14,10 @@ export let bold: Formatter
 export let dim: Formatter
 export let italic: Formatter
 export let underline: Formatter
+export let underlineDouble: Formatter
+export let underlineCurly: Formatter
+export let underlineDotted: Formatter
+export let underlineDashed: Formatter
 export let overline: Formatter
 export let inverse: Formatter
 export let hidden: Formatter

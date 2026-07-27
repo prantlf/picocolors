@@ -12,13 +12,15 @@ script += `
 let colors = createColors()
 colors.createColors = createColors
 let {
-  reset, bold, dim, italic, underline, overline, inverse, hidden, strikethrough,
+  reset, bold, dim, italic, overline, inverse, hidden, strikethrough,
+  underline, underlineDouble, underlineCurly, underlineDotted, underlineDashed,
   black, red, green, yellow, blue, magenta, cyan, white, gray,
   bgBlack, bgRed, bgGreen, bgYellow, bgBlue, bgMagenta, bgCyan, bgWhite
 } = colors
 
 export {
-  isColorSupported, reset, bold, dim, italic, underline, overline, inverse, hidden, strikethrough,
+  isColorSupported, reset, bold, dim, italic, overline, inverse, hidden, strikethrough,
+  underline, underlineDouble, underlineCurly, underlineDotted, underlineDashed,
   black, red, green, yellow, blue, magenta, cyan, white, gray,
   bgBlack, bgRed, bgGreen, bgYellow, bgBlue, bgMagenta, bgCyan, bgWhite, createColors
 }
