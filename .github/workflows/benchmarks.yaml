@@ -15,6 +15,7 @@ env:
   FORCE_COLOR: 3
 
 jobs:
+
   benchmarks:
     name: Benchmarks
     runs-on: ubuntu-latest
