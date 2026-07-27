@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.5.0](https://github.com/prantlf/picocolors/compare/v1.4.0...v1.5.0) (2026-07-27)
+
+### Features
+
+* Add UMD output ([6abd71e](https://github.com/prantlf/picocolors/commit/6abd71e1a522ea0e272d24883d9cd6077c2cd6b8))
+
 ## [1.4.0](https://github.com/prantlf/picocolors/compare/v1.3.1...v1.4.0) (2026-07-27)
 
 ### Features
