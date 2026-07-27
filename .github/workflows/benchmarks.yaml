@@ -19,25 +19,19 @@ jobs:
     name: Benchmarks
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
         with:
-          node-version: latest
-      - run: npm i --no-audit --no-progress --no-fund
+          version: latest
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - run: pnpm ci
       - run: npm run build
-      - name: Ensure color support detection
-        run: node tests/environments.js
-      - name: Install benchmark dependencies
-        run: npm run install-benchmarks
-      - name: Build benchmark scripts
-        run: npm run build-benchmarks
-      - name: Print library versions
-        run: node benchmarks/versions.js
-      - name: Simple API calls
-        run: node benchmarks/simple.mjs --expose-gc
-      - name: Complex formatting expression
-        run: node benchmarks/complex.mjs --expose-gc
-      - name: Library module's init time
-        run: node benchmarks/loading.mjs --expose-gc
-      - name: Total loaded code size
-        run: node benchmarks/size.mjs
+      - run: node tests/environments.js
+      - run: cd benchmarks && npm run build
+      - run: cd benchmarks && node versions.js
+      - run: cd benchmarks && node simple.mjs --expose-gc
+      - run: cd benchmarks && node complex.mjs --expose-gc
+      - run: cd benchmarks && node loading.mjs --expose-gc
+      - run: cd benchmarks && node size.mjs

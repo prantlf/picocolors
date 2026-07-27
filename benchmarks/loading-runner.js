@@ -7,6 +7,10 @@ function showTime(name) {
 }
 
 before = performance.now()
+let chalk6 = require("./chalk6")
+showTime("chalk6")
+
+before = performance.now()
 let chalk5 = require("./chalk5")
 showTime("chalk5")
 

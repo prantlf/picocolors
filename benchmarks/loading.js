@@ -9,7 +9,7 @@ let ext = esm ? "mjs" : "js"
 let results = {}
 
 for (let i = 0; i < RUNS; i++) {
-	let output = execSync(`node ./benchmarks/loading-runner.${ext}`).toString()
+	let output = execSync(`node loading-runner.${ext}`).toString()
 	output
 		.trim()
 		.split("\n")

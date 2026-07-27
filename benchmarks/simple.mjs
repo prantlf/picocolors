@@ -6,6 +6,7 @@ import kleur from "kleur"
 import * as kleurColors from "kleur/colors"
 import chalk from "chalk4"
 import chalk5 from "chalk5"
+import chalk6 from "chalk6"
 import ansi from "ansi-colors"
 import cliColor from "cli-color"
 import picocolorsFork from "../picocolors.js"
@@ -17,6 +18,7 @@ console.log(colorette.green("colorette"))
 console.log(kleur.green("kleur"))
 console.log(chalk.green("chalk"))
 console.log(chalk5.green("chalk5"))
+console.log(chalk6.green("chalk6"))
 console.log(ansi.green("ansi"))
 console.log(cliColor.green("cliColor"))
 console.log(picocolorsFork.green("picocolors-fork"))
@@ -30,6 +32,9 @@ boxplot(() => {
 	})
 	bench("chalk v5", () => {
 		return chalk5.red("Add plugin to use time limit")
+	})
+	bench("chalk v6", () => {
+		return chalk6.red("Add plugin to use time limit")
 	})
 	bench("cli-color", () => {
 		return cliColor.red("Add plugin to use time limit")

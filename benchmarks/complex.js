@@ -9,6 +9,7 @@ let benchmark = require("benchmark")
 let colorette = require("colorette")
 let kleur = require("kleur")
 let kleurColors = require("kleur/colors")
+let chalk6 = require("chalk6").default
 let chalk5 = require("chalk5").default
 let chalk4 = require("chalk4")
 let ansi = require("ansi-colors")
@@ -30,6 +31,16 @@ let out
 let index = 1e8
 
 suite
+	.add("chalk6", () => {
+		out =
+			chalk6.red(".") +
+			chalk6.yellow(".") +
+			chalk6.green(".") +
+			chalk6.bgRed(chalk6.black(" ERROR ")) +
+			chalk6.red(
+				" Add plugin " + chalk6.yellow("name") + " to use time limit with " + chalk6.yellow(++index)
+			)
+	})
 	.add("chalk5", () => {
 		out =
 			chalk5.red(".") +

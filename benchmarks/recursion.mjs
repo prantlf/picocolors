@@ -6,6 +6,7 @@ import kleur from "kleur"
 import * as kleurColors from "kleur/colors"
 import chalk from "chalk"
 import chalk5 from "chalk5"
+import chalk6 from "chalk6"
 import ansi from "ansi-colors"
 import cliColor from "cli-color"
 import picocolors from "../picocolors.js"
@@ -22,6 +23,10 @@ summary(() => {
 
 	bench("chalk v5", () => {
 		return chalk5.blue(chalk5.red(input).repeat(count))
+	})
+
+	bench("chalk v6", () => {
+		return chalk6.blue(chalk6.red(input).repeat(count))
 	})
 
 	bench("cli-color", () => {

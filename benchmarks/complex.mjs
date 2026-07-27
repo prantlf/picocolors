@@ -6,6 +6,7 @@ import kleur from "kleur"
 import * as kleurColors from "kleur/colors"
 import chalk from "chalk4"
 import chalk5 from "chalk5"
+import chalk6 from "chalk6"
 import ansi from "ansi-colors"
 import cliColor from "cli-color"
 import picocolorsFork from "../picocolors.js"
@@ -37,6 +38,18 @@ summary(() => {
 			chalk5.bgRed(chalk5.black(" ERROR ")) +
 			chalk5.red(
 				" Add plugin " + chalk5.yellow("name") + " to use time limit with " + chalk5.yellow(++index)
+			)
+	)
+
+	bench(
+		"chalk v6",
+		() =>
+			chalk6.red(".") +
+			chalk6.yellow(".") +
+			chalk6.green(".") +
+			chalk6.bgRed(chalk6.black(" ERROR ")) +
+			chalk6.red(
+				" Add plugin " + chalk6.yellow("name") + " to use time limit with " + chalk6.yellow(++index)
 			)
 	)
 

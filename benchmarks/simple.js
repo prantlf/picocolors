@@ -9,6 +9,7 @@ let benchmark = require("benchmark")
 let colorette = require("colorette")
 let kleur = require("kleur")
 let kleurColors = require("kleur/colors")
+let chalk6 = require("./chalk6").default
 let chalk5 = require("./chalk5").default
 let chalk4 = require("chalk4")
 let ansi = require("ansi-colors")
@@ -26,6 +27,7 @@ function formatNumber(number) {
 
 console.log(colorette.green("colorette"))
 console.log(kleur.green("kleur"))
+console.log(chalk6.green("chalk6"))
 console.log(chalk5.green("chalk5"))
 console.log(chalk4.green("chalk4"))
 console.log(ansi.green("ansi"))
@@ -39,6 +41,9 @@ let suite = new benchmark.Suite()
 let out
 
 suite
+	.add("chalk6", () => {
+		out = chalk6.red("Add plugin to use time limit")
+	})
 	.add("chalk5", () => {
 		out = chalk5.red("Add plugin to use time limit")
 	})

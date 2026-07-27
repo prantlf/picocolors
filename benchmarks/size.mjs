@@ -8,6 +8,7 @@ console.table({
   colorette: build(`export * as colorette from "colorette"`),
   "chalk v4": build(`export { default as chalk } from "chalk4"`),
   "chalk v5": build(`export * as chalk from "chalk5"`),
+  "chalk v6": build(`export * as chalk from "chalk6"`),
   kleur: build(`export { default as kleur } from "kleur"`),
   "kleur/colors": build(`export * as kleurColors from "kleur/colors"`),
   "ansi-colors": build(`export { default as ansi } from "ansi-colors"`),

@@ -91,6 +91,13 @@ group(() => {
 	})
 	bench("chalk v5", () => compile(codeCh5, contextCh5))
 
+	let codeCh6 = build(`import * as chalk6 from "chalk6"; console.log(chalk6 != null);`)
+	let contextCh6 = createContext({
+		require: createRequire(filename),
+		process: { env: { FORCE_COLOR: 1 } },
+	})
+	bench("chalk v6", () => compile(codeCh6, contextCh6))
+
 	let codeCC = build(`let cliColor = require("cli-color")`)
 	let contextCC = createContext({
 		require: createRequire(filename),

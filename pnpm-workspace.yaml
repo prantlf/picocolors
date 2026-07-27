@@ -1,0 +1,6 @@
+includeWorkspaceRoot: true
+packages:
+  - benchmarks
+allowBuilds:
+  es5-ext: true
+  esbuild: true

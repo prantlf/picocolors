@@ -7,6 +7,10 @@ function showTime(name) {
 }
 
 before = performance.now()
+let chalk6 = await import("./chalk6.js")
+showTime("chalk6")
+
+before = performance.now()
 let chalk5 = await import("./chalk5.js")
 showTime("chalk5")
 
