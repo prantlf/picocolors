@@ -3,4 +3,5 @@ benchmarks/chalk*.js
 benchmarks/yoctocolors.js
 node_modules
 picocolors.mjs
+picocolors.umd.js
 tests/types.mjs

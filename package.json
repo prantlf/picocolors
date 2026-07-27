@@ -17,9 +17,9 @@
   "sideEffects": false,
   "description": "The tiniest and the fastest library for terminal output formatting with ANSI colors",
   "scripts": {
-    "build": "node build-esm.mjs",
+    "build": "node build-esm.mjs && node build-umd.mjs",
     "pretest": "tsc --module esnext tests/types.mts",
-    "test": "node tests/test.js && node tests/esm.mjs && node tests/types.mjs"
+    "test": "node tests/test.js && node tests/esm.mjs && node tests/umd.js && node tests/types.mjs"
   },
   "files": [
     "picocolors.*",
@@ -36,8 +36,21 @@
   "contributors": [
     "Ferdinand Prantl"
   ],
-  "repository": "prantlf/picocolors",
+  "homepage": "https://github.com/prantlf/picocolors#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/prantlf/picocolors.git"
+  },
+  "bugs": {
+    "url": "https://github.com/prantlf/picocolors/issues"
+  },
   "license": "ISC",
+  "licenses": [
+    {
+      "type": "ISC",
+      "url": "https://github.com/prantlf/picocolors/blob/master/LICENSE"
+    }
+  ],
   "devDependencies": {
     "clean-publish": "^5.2.2",
     "prettier": "^3.5.3",

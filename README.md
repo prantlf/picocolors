@@ -24,6 +24,7 @@ This is a fork of the original project with the following changes:
 * Add benchmarks for `chalk` 6 and `styleText`.
 * Include support for `overline`.
 * Include support for `underlineDouble`, `underlineCurly`, `underlineDotted` and `underlineDashed`.
+* Include additional UMD output.
 
 ## Motivation
 
