@@ -9,8 +9,47 @@
   <script src="../picocolors.umd.js"></script>
 
   <script>
-    console.log(picocolors.green('green'));
+    console.log([
+      picocolors.black('black'),
+      picocolors.red('red'),
+      picocolors.green('green'),
+      picocolors.yellow('yellow'),
+      picocolors.blue('blue'),
+      picocolors.magenta('magenta'),
+      picocolors.cyan('cyan'),
+      picocolors.white('white'),
+      picocolors.gray('gray')
+    ].join(' '));
+    console.log([
+      picocolors.blackBright('blackbright'),
+      picocolors.redBright('redbright'),
+      picocolors.greenBright('greenbright'),
+      picocolors.yellowBright('yellowbright'),
+      picocolors.blueBright('bluebright'),
+      picocolors.magentaBright('magentabright'),
+      picocolors.cyanBright('cyanbright'),
+      picocolors.whiteBright('whitebright')
+    ].join(' '));
+    console.log([
+      picocolors.bold('bold'),
+      picocolors.dim('dim'),
+      picocolors.italic('italic'),
+      picocolors.inverse('inverse'),
+      picocolors.hidden('hidden')
+    ].join(' '));
+    console.log([
+      picocolors.underline('underline'),
+      picocolors.underlineDouble('underlinedouble'),
+      picocolors.underlineCurly('underlinecurly'),
+      picocolors.underlineDotted('underlinedotted'),
+      picocolors.underlineDashed('underlinedashed'),
+      picocolors.overline('overline'),
+      picocolors.strikethrough('strikethrough')
+    ].join(' '));
   </script>
 </head>
-<body></body>
+<body>
+  <h1>picocolors</h1>
+  <p>Open the console to see the styled output, if your browser uses the Blink core, otherwise the unstyled output.</p>
+</body>
 </html>

@@ -2,8 +2,6 @@ import { readFile, writeFile } from "node:fs/promises"
 
 let script = await readFile("picocolors.js", "utf8")
 
-script = script.replace('require != null && require("tty")', '(await import("tty"))')
-
 let lines = script.split(/\r?\n/)
 lines.splice(-3, 3)
 script = lines.join("\n")

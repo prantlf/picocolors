@@ -25,6 +25,7 @@ This is a fork of the original project with the following changes:
 * Include support for `overline`.
 * Include support for `underlineDouble`, `underlineCurly`, `underlineDotted` and `underlineDashed`.
 * Include additional UMD output.
+* Support browsers with the Blink core.
 
 ## Motivation
 
