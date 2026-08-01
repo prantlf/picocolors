@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.6.0](https://github.com/prantlf/picocolors/compare/v1.5.0...v1.6.0) (2026-08-01)
+
+### Features
+
+* Support browsers with the Blink core ([721d16f](https://github.com/prantlf/picocolors/commit/721d16f9eb5a0359ba9ef7e5c6e442a3be8a6566))
+
 ## [1.5.0](https://github.com/prantlf/picocolors/compare/v1.4.0...v1.5.0) (2026-07-27)
 
 ### Features

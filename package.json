@@ -1,6 +1,6 @@
 {
   "name": "@prantlf/picocolors",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "main": "./picocolors.js",
   "module": "./picocolors.mjs",
   "types": "./picocolors.d.ts",
