@@ -19,13 +19,11 @@ console.log(
 
 This is a fork of the original project with the following changes:
 
-* Include native ESM output, which allows named imports [#60](https://github.com/alexeyraspopov/picocolors/pull/60).
-* Add benchmarks for `chalk` 5 and `yoctocolors` [#61](https://github.com/alexeyraspopov/picocolors/pull/61).
-* Add benchmarks for `chalk` 6 and `styleText`.
-* Include support for `overline`.
-* Include support for `underlineDouble`, `underlineCurly`, `underlineDotted` and `underlineDashed`.
-* Include additional UMD output.
-* Support browsers with the Blink core.
+* Include native ESM output, which allows named imports ([#60](https://github.com/alexeyraspopov/picocolors/pull/60)) and also native CJS and UMD scripts for flexible integration to any application.
+* Add benchmarks for `chalk` 5 and `yoctocolors` ([#61](https://github.com/alexeyraspopov/picocolors/pull/61)) and also benchmarks for `chalk` 6 and `styleText`.
+* Include support for `overline`, `underlineDouble`, `underlineCurly`, `underlineDotted` and `underlineDashed`.
+* Support browsers with the Blink core like Chrome, Chromium and others ([#105](https://github.com/alexeyraspopov/picocolors/pull/105)).
+* Runs with colours disabled, but doesn't crash in VMs without the `processs` global ([#105](https://github.com/alexeyraspopov/picocolors/pull/105)).
 
 ## Motivation
 
@@ -58,7 +56,7 @@ $ node versions.js
   nanocolors           0.2.13
   yoctocolors          2.2.0
   picocolors-upstream  1.1.1
-  picocolors-fork      1.4.0
+  picocolors-fork      1.6.0
 ```
 
 The space in node_modules including sub-dependencies (bundling the default export):
@@ -68,7 +66,7 @@ $ node size.mjs
 ┌─────────────────────┬───────────┐
 │ (index)             │ size (KB) │
 ├─────────────────────┼───────────┤
-│ picocolors-fork     │ 5.18      │
+│ picocolors-fork     │ 5.36      │
 │ picocolors-upstream │ 5.07      │
 │ colorette           │ 6.08      │
 │ chalk v4            │ 50.02     │
