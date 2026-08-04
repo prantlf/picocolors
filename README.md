@@ -21,7 +21,7 @@ This is a fork of the original project with the following changes:
 
 * Include native ESM output, which allows named imports ([#60](https://github.com/alexeyraspopov/picocolors/pull/60)) and also native CJS and UMD scripts for flexible integration to any application.
 * Add benchmarks for `chalk` 5 and `yoctocolors` ([#61](https://github.com/alexeyraspopov/picocolors/pull/61)) and also benchmarks for `chalk` 6 and `styleText`.
-* Include support for `overline`, `underlineDouble`, `underlineCurly`, `underlineDotted` and `underlineDashed`.
+* Include support for `overline`, `underlineDouble`, `underlineCurly`, `underlineDotted` and `underlineDashed` ([#106](https://github.com/alexeyraspopov/picocolors/pull/106)).
 * Support browsers with the Blink core like Chrome, Chromium and others ([#105](https://github.com/alexeyraspopov/picocolors/pull/105)).
 * Runs with colours disabled, but doesn't crash in VMs without the `processs` global ([#105](https://github.com/alexeyraspopov/picocolors/pull/105)).
 
